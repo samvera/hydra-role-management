@@ -61,46 +61,25 @@ jobs:
 workflows:
   ci:
     jobs:
+      # Rails 8.1
+      - test:
+          name: "ruby4-0_rails8-1"
+          ruby_version: 4.0.10
+          rails_version: 8.1.4
+      - test:
+          name: "ruby3-3_rails8-1"
+          ruby_version: 3.3.14
+          rails_version: 8.1.4
       # Rails 7.2
       - test:
           name: "ruby3-3_rails7-2"
-          ruby_version: 3.3.5
-          rails_version: 7.2.1
-      - test:
-          name: "ruby3-2_rails7-2"
-          ruby_version: 3.2.5
-          rails_version: 7.2.1
-      - test:
-          name: "ruby3-1_rails7-2"
-          ruby_version: 3.1.6
-          rails_version: 7.2.1
-      # Rails 7.1
-      - test:
-          name: "ruby3-3_rails7-1"
-          ruby_version: 3.3.5
-          rails_version: 7.1.4
-      - test:
-          name: "ruby3-2_rails7-1"
-          ruby_version: 3.2.5
-          rails_version: 7.1.4
-      - test:
-          name: "ruby3-1_rails7-1"
-          ruby_version: 3.1.6
-          rails_version: 7.1.4
+          ruby_version: 3.3.14
+          rails_version: 7.2.4
       # Rails 7.0
       - test:
           name: "ruby3-3_rails7-0"
           ruby_version: 3.3.5
           rails_version: 7.0.8.4
-      - test:
-          name: "ruby3-2_rails7-0"
-          ruby_version: 3.2.5
-          rails_version: 7.0.8.4
-      - test:
-          name: "ruby3-1_rails7-0"
-          ruby_version: 3.1.6
-          rails_version: 7.0.8.4
-
   nightly:
     triggers:
       - schedule:
@@ -111,42 +90,22 @@ workflows:
                 - main
 
     jobs:
+      # Rails 8.1
+      - test:
+          name: "ruby4-0_rails8-1"
+          ruby_version: 4.0.10
+          rails_version: 8.1.4
+      - test:
+          name: "ruby3-3_rails8-1"
+          ruby_version: 3.3.14
+          rails_version: 8.1.4
       # Rails 7.2
       - test:
           name: "ruby3-3_rails7-2"
-          ruby_version: 3.3.5
-          rails_version: 7.2.1
-      - test:
-          name: "ruby3-2_rails7-2"
-          ruby_version: 3.2.5
-          rails_version: 7.2.1
-      - test:
-          name: "ruby3-1_rails7-2"
-          ruby_version: 3.1.6
-          rails_version: 7.2.1
-      # Rails 7.1
-      - test:
-          name: "ruby3-3_rails7-1"
-          ruby_version: 3.3.5
-          rails_version: 7.1.4
-      - test:
-          name: "ruby3-2_rails7-1"
-          ruby_version: 3.2.5
-          rails_version: 7.1.4
-      - test:
-          name: "ruby3-1_rails7-1"
-          ruby_version: 3.1.6
-          rails_version: 7.1.4
+          ruby_version: 3.3.14
+          rails_version: 7.2.4
       # Rails 7.0
       - test:
           name: "ruby3-3_rails7-0"
           ruby_version: 3.3.5
-          rails_version: 7.0.8.4
-      - test:
-          name: "ruby3-2_rails7-0"
-          ruby_version: 3.2.5
-          rails_version: 7.0.8.4
-      - test:
-          name: "ruby3-1_rails7-0"
-          ruby_version: 3.1.6
           rails_version: 7.0.8.4
