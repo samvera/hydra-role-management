@@ -16,10 +16,11 @@ jobs:
       name: 'samvera/ruby_fcrepo_solr'
       ruby_version: << parameters.ruby_version >>
       solr_version: 9-slim
+    resource_class: large
     environment:
       RAILS_VERSION: << parameters.rails_version >>
       NOKOGIRI_USE_SYSTEM_LIBRARIES: true
-      ENGINE_CART_RAILS_OPTIONS: --skip-git --skip-bundle --skip-listen --skip-spring --skip-yarn --skip-keeps --skip-action-cable --skip-coffee --skip-puma --skip-test
+      ENGINE_CART_RAILS_OPTIONS: --skip-git --skip-bundle --skip-listen --skip-spring --skip-yarn --skip-keeps --skip-action-cable --skip-coffee --skip-puma --skip-test --skip-docker --skip-active-storage
     steps:
       - run:
           name: Update the apt package repository cache
@@ -75,11 +76,6 @@ workflows:
           name: "ruby3-3_rails7-2"
           ruby_version: 3.3.14
           rails_version: 7.2.4
-      # Rails 7.0
-      - test:
-          name: "ruby3-3_rails7-0"
-          ruby_version: 3.3.14
-          rails_version: 7.0.8.4
   nightly:
     triggers:
       - schedule:
@@ -104,8 +100,3 @@ workflows:
           name: "ruby3-3_rails7-2"
           ruby_version: 3.3.14
           rails_version: 7.2.4
-      # Rails 7.0
-      - test:
-          name: "ruby3-3_rails7-0"
-          ruby_version: 3.3.14
-          rails_version: 7.0.8.4
