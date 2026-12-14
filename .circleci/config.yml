@@ -78,7 +78,7 @@ workflows:
       # Rails 7.0
       - test:
           name: "ruby3-3_rails7-0"
-          ruby_version: 3.3.5
+          ruby_version: 3.3.14
           rails_version: 7.0.8.4
   nightly:
     triggers:
@@ -107,5 +107,5 @@ workflows:
       # Rails 7.0
       - test:
           name: "ruby3-3_rails7-0"
-          ruby_version: 3.3.5
+          ruby_version: 3.3.14
           rails_version: 7.0.8.4
