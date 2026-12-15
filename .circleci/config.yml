@@ -15,10 +15,12 @@ jobs:
     executor:
       name: 'samvera/ruby_fcrepo_solr'
       ruby_version: << parameters.ruby_version >>
+      solr_version: 9-slim
+    resource_class: large
     environment:
       RAILS_VERSION: << parameters.rails_version >>
       NOKOGIRI_USE_SYSTEM_LIBRARIES: true
-      ENGINE_CART_RAILS_OPTIONS: --skip-git --skip-bundle --skip-listen --skip-spring --skip-yarn --skip-keeps --skip-action-cable --skip-coffee --skip-puma --skip-test
+      ENGINE_CART_RAILS_OPTIONS: --skip-git --skip-bundle --skip-listen --skip-spring --skip-yarn --skip-keeps --skip-action-cable --skip-coffee --skip-puma --skip-test --skip-docker --skip-active-storage
     steps:
       - run:
           name: Update the apt package repository cache
@@ -60,46 +62,20 @@ jobs:
 workflows:
   ci:
     jobs:
+      # Rails 8.1
+      - test:
+          name: "ruby4-0_rails8-1"
+          ruby_version: 4.0.10
+          rails_version: 8.1.4
+      - test:
+          name: "ruby3-3_rails8-1"
+          ruby_version: 3.3.14
+          rails_version: 8.1.4
       # Rails 7.2
       - test:
           name: "ruby3-3_rails7-2"
-          ruby_version: 3.3.5
-          rails_version: 7.2.1
-      - test:
-          name: "ruby3-2_rails7-2"
-          ruby_version: 3.2.5
-          rails_version: 7.2.1
-      - test:
-          name: "ruby3-1_rails7-2"
-          ruby_version: 3.1.6
-          rails_version: 7.2.1
-      # Rails 7.1
-      - test:
-          name: "ruby3-3_rails7-1"
-          ruby_version: 3.3.5
-          rails_version: 7.1.4
-      - test:
-          name: "ruby3-2_rails7-1"
-          ruby_version: 3.2.5
-          rails_version: 7.1.4
-      - test:
-          name: "ruby3-1_rails7-1"
-          ruby_version: 3.1.6
-          rails_version: 7.1.4
-      # Rails 7.0
-      - test:
-          name: "ruby3-3_rails7-0"
-          ruby_version: 3.3.5
-          rails_version: 7.0.8.4
-      - test:
-          name: "ruby3-2_rails7-0"
-          ruby_version: 3.2.5
-          rails_version: 7.0.8.4
-      - test:
-          name: "ruby3-1_rails7-0"
-          ruby_version: 3.1.6
-          rails_version: 7.0.8.4
-
+          ruby_version: 3.3.14
+          rails_version: 7.2.4
   nightly:
     triggers:
       - schedule:
@@ -110,42 +86,17 @@ workflows:
                 - main
 
     jobs:
+      # Rails 8.1
+      - test:
+          name: "ruby4-0_rails8-1"
+          ruby_version: 4.0.10
+          rails_version: 8.1.4
+      - test:
+          name: "ruby3-3_rails8-1"
+          ruby_version: 3.3.14
+          rails_version: 8.1.4
       # Rails 7.2
       - test:
           name: "ruby3-3_rails7-2"
-          ruby_version: 3.3.5
-          rails_version: 7.2.1
-      - test:
-          name: "ruby3-2_rails7-2"
-          ruby_version: 3.2.5
-          rails_version: 7.2.1
-      - test:
-          name: "ruby3-1_rails7-2"
-          ruby_version: 3.1.6
-          rails_version: 7.2.1
-      # Rails 7.1
-      - test:
-          name: "ruby3-3_rails7-1"
-          ruby_version: 3.3.5
-          rails_version: 7.1.4
-      - test:
-          name: "ruby3-2_rails7-1"
-          ruby_version: 3.2.5
-          rails_version: 7.1.4
-      - test:
-          name: "ruby3-1_rails7-1"
-          ruby_version: 3.1.6
-          rails_version: 7.1.4
-      # Rails 7.0
-      - test:
-          name: "ruby3-3_rails7-0"
-          ruby_version: 3.3.5
-          rails_version: 7.0.8.4
-      - test:
-          name: "ruby3-2_rails7-0"
-          ruby_version: 3.2.5
-          rails_version: 7.0.8.4
-      - test:
-          name: "ruby3-1_rails7-0"
-          ruby_version: 3.1.6
-          rails_version: 7.0.8.4
+          ruby_version: 3.3.14
+          rails_version: 7.2.4
